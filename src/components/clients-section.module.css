@@ -1,0 +1,52 @@
+.marqueeViewport {
+  width: 100%;
+  overflow: hidden;
+  direction: ltr;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  direction: ltr;
+  animation: clientLogoLoop 42s linear infinite;
+  will-change: transform;
+}
+
+.marqueeGroup {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row-reverse;
+  gap: 1.25rem;
+  padding-left: 1.25rem;
+  direction: ltr;
+}
+
+.marqueeViewport:hover .marqueeTrack,
+.marqueeViewport:focus-within .marqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes clientLogoLoop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    width: 100%;
+    animation: none;
+    will-change: auto;
+  }
+
+  .marqueeGroup {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .marqueeGroup[aria-hidden='true'] {
+    display: none;
+  }
+}
